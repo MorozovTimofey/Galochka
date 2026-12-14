@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Галочка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#F4F2EC;--ink:#17151F;--muted:#8B8896;--line:#E6E2D9;--v:#5B3DF5;--lime:#C9F24D;--study:#5B3DF5;--work:#FF8A3D;--home:#1FB57A}
+html,body{height:100%;background:#1b1830;font-family:Inter,'Segoe UI',system-ui,sans-serif;color:var(--ink)}
+.stage{height:100%;display:flex;align-items:center;justify-content:center}
+.phone{position:relative;width:393px;height:852px;background:var(--bg);border-radius:54px;overflow:hidden;box-shadow:0 0 0 11px #0d0c12,0 30px 90px rgba(0,0,0,.55);transform-origin:center}
+@media (max-width:500px){.phone{width:100vw;height:100vh;border-radius:0;box-shadow:none;transform:none!important}}
+#app{position:absolute;inset:0;overflow:hidden}
+.scroll{position:absolute;left:0;right:0;top:54px;bottom:0;overflow-y:auto;padding-bottom:130px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.sb{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:14px 30px 0 34px;font-weight:600;font-size:16px;z-index:5}
+.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--ink);z-index:30}
+.dark .homebar{background:#fff}
+.disp{letter-spacing:-.03em;font-weight:800}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;height:58px;border-radius:18px;background:var(--ink);color:#fff;font-weight:600;font-size:17px;transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn.lime{background:var(--lime);color:var(--ink)}.btn.v{background:var(--v)}
+.btn:disabled{opacity:.35;cursor:default}
+.ghost{display:flex;width:100%;align-items:center;justify-content:center;height:48px;font-weight:600;font-size:16px;color:var(--muted)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:6px 20px;height:48px;font-size:17px}
+.back{display:flex;align-items:center;gap:4px;color:var(--v);font-weight:600;padding:8px 8px 8px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:#fff;border:1.5px solid var(--line);font-weight:600;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.sect{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px}
+.task{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:transform .15s,background .3s;animation:pop .25s ease}
+.task:active{transform:scale(.985)}
+.task.new{box-shadow:0 0 0 2.5px var(--v)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cb{width:28px;height:28px;border-radius:50%;border:2px solid #C9C5BC;flex:none;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.cb.done{background:var(--v);border-color:var(--v)}
+.cb.done svg{animation:tick .3s ease}
+@keyframes tick{from{transform:scale(0)}60%{transform:scale(1.3)}to{transform:scale(1)}}
+.task .t{font-weight:600;font-size:16px;line-height:1.25;word-break:break-word}
+.task.d .t{color:var(--muted);text-decoration:line-through}
+.meta{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted);margin-top:4px;font-weight:500;flex-wrap:wrap}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.meta .late{color:#C8102E}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:92px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:10px 40px 0;z-index:10}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--muted);height:50px}
+.tab.on{color:var(--ink)}
+.fab{position:absolute;right:22px;bottom:112px;width:64px;height:64px;border-radius:22px;background:var(--v);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(91,61,245,.35);z-index:11;transition:transform .1s}
+.fab:active{transform:scale(.94)}
+.toast{position:absolute;left:16px;right:16px;bottom:190px;background:var(--ink);color:#fff;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:20;animation:pop .25s ease}
+.toast.lime{background:var(--lime);color:var(--ink)}
+.toast b{font-weight:700}.toast .act{margin-left:auto;font-weight:700;color:var(--lime);padding:8px 4px;white-space:nowrap}
+.toast.lime .act{color:#3F22D9}
+.card{background:#fff;border-radius:18px;padding:16px;margin-bottom:10px}
+.lbl{font-size:13px;font-weight:700;color:var(--v);letter-spacing:.04em;text-transform:uppercase}
+input.title{width:100%;border:0;outline:0;font:inherit;font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:8px;background:transparent;color:var(--ink)}
+input.title::placeholder{color:#C9C5BC}
+.cal{background:#fff;border-radius:20px;padding:12px}
+.calhead{display:flex;justify-content:space-between;align-items:center;padding:0 6px 8px;font-weight:700}
+.calhead button{width:34px;height:34px;border-radius:10px;font-size:20px;color:var(--v)}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.wd{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.day{height:38px;border-radius:12px;font-weight:500;font-size:15px}
+.day.today{color:var(--v);font-weight:800}.day.sel{background:var(--v);color:#fff;font-weight:700}.day.past{color:#C9C5BC;cursor:default}
+.times{display:flex;gap:8px;flex-wrap:wrap}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.switch{width:52px;height:32px;border-radius:16px;background:#D9D5CC;position:relative;transition:background .2s;flex:none}
+.switch i{position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch.on{background:var(--v)}.switch.on i{left:23px}
+input[type=time]{font:inherit;font-weight:700;font-size:15px;border:1.5px solid var(--line);border-radius:18px;height:36px;padding:0 10px;background:#fff;color:var(--ink)}
+.bottom{position:absolute;left:20px;right:20px;bottom:34px;z-index:12}
+.fade{position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(transparent,var(--bg) 45%);z-index:11;pointer-events:none}
+.listcard{border-radius:24px;padding:18px;min-height:140px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:#fff;cursor:pointer}
+.bar{height:6px;border-radius:3px;background:#EEEBE4;margin-top:10px}.bar i{display:block;height:6px;border-radius:3px}
+.empty{color:var(--muted);font-size:15px;padding:10px 2px}
+.tip{position:fixed;left:16px;bottom:12px;color:#8f8aa8;font-size:13px}
+.tip button{color:#b8b2d6;text-decoration:underline;font-size:13px}
+@media (max-width:500px){.tip{display:none}}
+</style>
+</head>
+<body>
+<div class="stage"><div class="phone" id="phone"><div id="app"></div></div></div>
+<div class="tip">Галочка · прототип · <button id="reset">начать демо заново</button></div>
+<script>
+const LISTS={'Учёба':'#5B3DF5','Работа':'#FF8A3D','Дом':'#1FB57A'};
+const ICON={'Учёба':'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>','Работа':'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>','Дом':'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'};
+const KEY='galochka-demo-v1';
+const pad=n=>String(n).padStart(2,'0');
+const dayStart=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+const TODAY=dayStart(new Date());
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const atTime=(d,t)=>{const [h,m]=t.split(':').map(Number);const x=new Date(d);x.setHours(h,m,0,0);return x};
+function seed(){return[
+ {id:1,title:'Подготовить отчёт по маркетингу',list:'Учёба',due:atTime(TODAY,'18:00').toISOString(),remind:'1h',done:false},
+ {id:2,title:'Купить продукты на неделю',list:'Дом',due:atTime(TODAY,'20:00').toISOString(),remind:null,done:false},
+ {id:3,title:'Оплатить интернет',list:'Дом',due:null,remind:null,done:true},
+ {id:4,title:'Ответить заказчику',list:'Работа',due:null,remind:null,done:true}]}
+let tasks;
+try{tasks=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){tasks=seed()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(tasks))}catch(e){}};
+let screen='welcome',prev='today',toast=null,toastTimer=null,lastNew=null,openList=null;
+let draft;
+function newDraft(){return{title:'',list:'Учёба',when:'none',date:null,time:'19:00',remind:true,remindWhen:'1h',month:new Date(TODAY.getFullYear(),TODAY.getMonth(),1)}}
+
+const WD=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+const MON=['янв.','февр.','марта','апр.','мая','июня','июля','авг.','сент.','окт.','нояб.','дек.'];
+const MONTHS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+function fmtDue(iso){if(!iso)return '';const d=new Date(iso),t=pad(d.getHours())+':'+pad(d.getMinutes()),ds=dayStart(d),diff=Math.round((ds-TODAY)/864e5);
+ if(diff===0)return t;if(diff===1)return 'Завтра, '+t;if(diff===-1)return 'Вчера, '+t;return WD[d.getDay()]+', '+d.getDate()+' '+MON[d.getMonth()]+', '+t}
+const isSoon=t=>!t.done&&t.due&&dayStart(new Date(t.due))>TODAY;
+const isLate=t=>!t.done&&t.due&&new Date(t.due)<new Date();
+
+const svg={
+ check:(c='#fff',s=16)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ chev:`<svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="#5B3DF5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ clock:`<svg width="13" height="13" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+ bell:(s=13,c='currentColor')=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+ plus:`<svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>`,
+ ico:(n,c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`
+};
+const sb=(dark)=>{const c=dark?'#fff':'#17151F';const n=new Date();return `<div class="sb" style="color:${c}"><span>${pad(n.getHours())}:${pad(n.getMinutes())}</span><span style="display:flex;gap:6px;align-items:center">
+<svg width="18" height="12" viewBox="0 0 18 12"><g fill="${c}"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></g></svg>
+<svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="${c}" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="${c}"/></svg></span></div>`};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function taskRow(t){const late=isLate(t);return `<div class="task ${t.done?'d':''} ${t.id===lastNew?'new':''}" data-act="toggle" data-id="${t.id}">
+<div class="cb ${t.done?'done':''}">${t.done?svg.check():''}</div>
+<div><div class="t">${esc(t.title)}</div><div class="meta"><span><i class="dot" style="background:${LISTS[t.list]}"></i>${t.list}</span>${t.due?`<span class="${late?'late':''}">${svg.clock}${fmtDue(t.due)}</span>`:''}${t.remind?`<span style="color:#5B3DF5">${svg.bell()}</span>`:''}</div></div></div>`}
+function tabbar(a){return `<div class="tabbar">
+<button class="tab ${a==='today'?'on':''}" data-act="go" data-to="today"><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="${a==='today'?'#17151F':'none'}" stroke="${a==='today'?'#17151F':'#8B8896'}" stroke-width="2.2"/><path d="M8 12.3l2.8 2.8L16.2 9.7" fill="none" stroke="${a==='today'?'#C9F24D':'#8B8896'}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Сегодня</button>
+<button class="tab ${a==='lists'?'on':''}" data-act="go" data-to="lists"><svg width="26" height="26" viewBox="0 0 24 24"><g fill="none" stroke="${a==='lists'?'#17151F':'#8B8896'}" stroke-width="2.2"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="${a==='lists'?'#17151F':'none'}"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></g></svg>Списки</button></div>`}
+function toastHtml(){if(!toast)return '';return `<div class="toast ${toast.lime?'lime':''}">${toast.lime?'<span style="font-size:22px">🎉</span>':svg.check('#C9F24D',20)}<span><b>${toast.title}</b><br>${toast.text}</span>${toast.act?`<button class="act" data-act="${toast.act}" data-id="${toast.id}">${toast.actLabel}</button>`:''}</div>`}
+function showToast(t){toast=t;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast=null;render()},4000)}
+
+function vWelcome(){return `<div class="dark" style="position:absolute;inset:0;background:radial-gradient(120% 70% at 80% 0%,#7A5CFF 0%,#5B3DF5 40%,#2A1A8F 100%);color:#fff">${sb(true)}
+<div style="padding:72px 28px 0;display:flex;align-items:center;gap:10px"><div style="width:34px;height:34px;border-radius:10px;background:#C9F24D;display:flex;align-items:center;justify-content:center">${svg.check('#3F22D9',22)}</div><div class="disp" style="font-size:20px">Галочка</div></div>
+<div style="position:relative;height:300px;margin-top:14px">
+<div style="position:absolute;left:40px;top:60px;width:300px;background:#fff;border-radius:22px;padding:16px 18px;transform:rotate(-4deg);color:#17151F;display:flex;gap:12px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.25)"><div class="cb done">${svg.check()}</div><div style="font-weight:600;text-decoration:line-through;color:#8B8896">Оплатить интернет</div></div>
+<div style="position:absolute;left:30px;top:140px;width:320px;background:#fff;border-radius:22px;padding:16px 18px;transform:rotate(3deg);color:#17151F;display:flex;gap:12px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.25)"><div class="cb"></div><div><div style="font-weight:600">Сдать курсовую до пятницы</div><div class="meta"><span><i class="dot" style="background:#5B3DF5"></i>Учёба</span><span style="color:#5B3DF5">${svg.bell()} Пт, 10:00</span></div></div></div>
+<div style="position:absolute;right:30px;top:232px;background:#C9F24D;color:#17151F;border-radius:16px;padding:10px 14px;font-weight:700;font-size:15px;transform:rotate(-5deg)">+1 галочка ✓</div></div>
+<div style="padding:0 28px"><div class="disp" style="font-size:40px;line-height:1.02;letter-spacing:-.035em">Голова для идей,<br>а дела — сюда</div>
+<div style="font-size:16px;line-height:1.45;color:rgba(255,255,255,.75);margin-top:14px">Записывайте задачу за 3 секунды, получайте напоминание вовремя и ставьте галочку, когда сделали.</div></div>
+<div class="bottom" style="bottom:46px"><button class="btn lime" data-act="go" data-to="notif">Начать</button></div><div class="homebar"></div></div>`}
+function vNotif(){return `${sb()}<div class="scroll" style="padding-bottom:0"><div class="nav"><button class="back" data-act="go" data-to="welcome">${svg.chev}Назад</button><div style="color:var(--muted);font-size:14px;font-weight:600">Шаг 2 из 2</div></div>
+<div style="display:flex;justify-content:center;margin-top:30px"><div style="position:relative;width:210px;height:210px"><div style="position:absolute;inset:0;border-radius:50%;background:#E3DEFF"></div>
+<div style="position:absolute;inset:32px;border-radius:50%;background:#5B3DF5;display:flex;align-items:center;justify-content:center">${svg.bell(74,'#fff')}</div>
+<div style="position:absolute;right:-6px;top:18px;background:#C9F24D;border-radius:14px;padding:8px 12px;font-weight:700;font-size:14px;transform:rotate(6deg)">через 1 час</div></div></div>
+<div style="padding:30px 28px 0"><div class="disp" style="font-size:34px;line-height:1.05">Напомним, когда пора</div>
+<div style="font-size:16px;line-height:1.5;color:#5C5966;margin-top:14px">Галочка пришлёт уведомление только о тех задачах, где вы сами поставили напоминание. Никакой рекламы и спама.</div></div></div>
+<div class="bottom"><button class="btn v" data-act="go" data-to="today">Разрешить уведомления</button><button class="ghost" data-act="go" data-to="today" style="margin-top:6px">Не сейчас</button></div><div class="homebar"></div>`}
+function vToday(){
+ const now=tasks.filter(t=>!t.done&&!isSoon(t)), soon=tasks.filter(isSoon), done=tasks.filter(t=>t.done);
+ const total=now.length+done.length, n=done.length, part=total?n/total:0;
+ const msg=total===0?'Добавьте первую задачу':n===total?'День закрыт! 🎉':total-n===1?'Последний рывок, осталась одна':'Хороший темп, продолжайте';
+ const d=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+ return `${sb()}<div class="scroll"><div style="padding:8px 20px 0">
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div style="color:var(--muted);font-weight:600;font-size:15px">${d[0].toUpperCase()+d.slice(1)}</div><div class="disp" style="font-size:38px;margin-top:2px">Сегодня</div></div>
+<div style="width:42px;height:42px;border-radius:50%;background:#E3DEFF;display:flex;align-items:center;justify-content:center;font-weight:700;color:#5B3DF5">Т</div></div>
+<div style="background:var(--ink);color:#fff;border-radius:24px;padding:18px 20px;display:flex;align-items:center;gap:18px;margin-top:16px">
+<div style="position:relative;width:62px;height:62px;flex:none"><svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="26" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="8"/>
+<circle cx="31" cy="31" r="26" fill="none" stroke="#C9F24D" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(2*Math.PI*26*part).toFixed(1)} 999" transform="rotate(-90 31 31)" style="transition:stroke-dasharray .4s"/></svg>
+<div class="disp" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:17px">${Math.round(part*100)}%</div></div>
+<div><div class="disp" style="font-size:22px">${n} из ${total} сделано</div><div style="color:rgba(255,255,255,.6);font-size:14px;margin-top:3px">${msg}</div></div></div>
+<div class="sect">Нужно сделать</div>${now.length?now.map(taskRow).join(''):'<div class="empty">Всё сделано. Нажмите «+», чтобы добавить дело.</div>'}
+${soon.length?`<div class="sect">Скоро</div>${soon.sort((a,b)=>new Date(a.due)-new Date(b.due)).map(taskRow).join('')}`:''}
+${done.length?`<div class="sect">Готово</div>${done.map(taskRow).join('')}`:''}
+</div></div><button class="fab" data-act="new">${svg.plus}</button>${toastHtml()}${tabbar('today')}<div class="homebar"></div>`}
+function vNew(){const D=draft;const m=D.month,y=m.getFullYear(),mo=m.getMonth(),first=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate();
+ let cells='';for(let i=0;i<first;i++)cells+='<div></div>';
+ for(let d=1;d<=days;d++){const dt=new Date(y,mo,d),past=dt<TODAY,sel=D.date&&dt.getTime()===dayStart(D.date).getTime(),tod=dt.getTime()===TODAY.getTime();
+  cells+=`<button class="day ${past?'past':''} ${tod?'today':''} ${sel?'sel':''}" ${past?'disabled':`data-act="day" data-d="${dt.getTime()}"`}>${d}</button>`}
+ const showDate=D.when!=='none';
+ return `${sb()}<div class="scroll" style="padding-bottom:120px"><div class="nav"><button class="back" data-act="cancel">${svg.chev}Отмена</button><div style="font-weight:700">Новая задача</div><div style="width:70px"></div></div>
+<div style="padding:8px 20px 0">
+<div class="card" style="border:2px solid var(--v);border-radius:22px;padding:18px"><div class="lbl">Что нужно сделать?</div><input class="title" id="title" maxlength="80" placeholder="Например, сдать курсовую" value="${esc(D.title)}" autocomplete="off"></div>
+<div class="sect">Список</div><div style="display:flex;gap:8px;flex-wrap:wrap">${Object.keys(LISTS).map(l=>`<button class="chip ${D.list===l?'on':''}" data-act="list" data-l="${l}"><i class="dot" style="background:${LISTS[l]}"></i>${l}</button>`).join('')}</div>
+<div class="sect">Когда</div><div style="display:flex;gap:8px;flex-wrap:wrap">
+${[['none','Без срока'],['today','Сегодня'],['tomorrow','Завтра'],['pick','Выбрать день']].map(([k,v])=>`<button class="chip ${D.when===k?'on':''}" data-act="when" data-w="${k}">${v}</button>`).join('')}</div>
+${showDate?`${D.when==='pick'?`<div class="cal" style="margin-top:12px"><div class="calhead"><button data-act="mon" data-s="-1">‹</button><span>${MONTHS[mo]} ${y}</span><button data-act="mon" data-s="1">›</button></div>
+<div class="grid7">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<div class="wd">${x}</div>`).join('')}</div><div class="grid7">${cells}</div></div>`:''}
+<div class="sect">Время</div><div class="times">${['09:00','12:00','15:00','18:00','19:00','21:00'].map(t=>`<button class="chip ${D.time===t?'on':''}" data-act="time" data-t="${t}">${t}</button>`).join('')}<input type="time" id="tcustom" value="${D.time}" title="Другое время"></div>
+<div class="card" style="margin-top:14px"><div class="row"><span style="display:flex;gap:10px;align-items:center;font-weight:600">${svg.bell(20,'#5B3DF5')}Напомнить</span><button class="switch ${D.remind?'on':''}" data-act="remind"><i></i></button></div>
+${D.remind?`<div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">${[['0','В момент срока'],['1h','За 1 час'],['1d','За день']].map(([k,v])=>`<button class="chip ${D.remindWhen===k?'on':''}" style="height:32px;font-size:13px;padding:0 11px" data-act="rw" data-r="${k}">${v}</button>`).join('')}</div>`:''}</div>
+<div style="color:var(--muted);font-size:14px;font-weight:600;margin:6px 2px">Срок: ${D.date?fmtDue(atTime(D.date,D.time).toISOString()).replace(/^(\d)/,'Сегодня, $1'):'выберите день в календаре'}</div>`:''}
+</div></div><div class="fade"></div><div class="bottom"><button class="btn v" id="saveBtn" data-act="save" ${canSave()?'':'disabled'}>Сохранить задачу</button></div><div class="homebar"></div>`}
+function canSave(){return draft.title.trim().length>0&&(draft.when==='none'||draft.date)}
+function vLists(){return `${sb()}<div class="scroll"><div style="padding:8px 20px 0"><div style="color:var(--muted);font-weight:600;font-size:15px">Все задачи по темам</div><div class="disp" style="font-size:38px;margin-top:2px">Списки</div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 20px 0">
+${Object.keys(LISTS).map((l,i)=>{const all=tasks.filter(t=>t.list===l),dn=all.filter(t=>t.done).length,big=i===0,c=LISTS[l];
+ return `<button class="listcard" data-act="openlist" data-l="${l}" style="${big?`grid-column:1/3;background:${c};color:#fff;min-height:150px`:''}">
+<div style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="width:40px;height:40px;border-radius:12px;background:${big?'rgba(255,255,255,.18)':c+'22'};display:flex;align-items:center;justify-content:center">${svg.ico(l,big?'#fff':c)}</span>${big?'<span style="background:#C9F24D;color:#17151F;font-weight:700;font-size:13px;padding:6px 10px;border-radius:10px">Открыть →</span>':''}</div>
+<div style="width:100%"><div class="disp" style="font-size:${big?30:22}px">${l}</div><div style="font-size:14px;opacity:.7;margin-top:2px;font-weight:500">${all.length} ${all.length%10===1&&all.length%100!==11?'задача':all.length%10>=2&&all.length%10<=4&&(all.length%100<10||all.length%100>=20)?'задачи':'задач'} · ${dn} готово</div>
+<div class="bar" style="${big?'background:rgba(255,255,255,.2)':''}"><i style="width:${all.length?Math.round(dn/all.length*100):0}%;background:${big?'#C9F24D':c}"></i></div></div></button>`}).join('')}
+</div></div><button class="fab" data-act="new">${svg.plus}</button>${toastHtml()}${tabbar('lists')}<div class="homebar"></div>`}
+function vList(){const l=openList,all=tasks.filter(t=>t.list===l),act=all.filter(t=>!t.done),dn=all.filter(t=>t.done);
+ return `${sb()}<div class="scroll"><div class="nav"><button class="back" data-act="go" data-to="lists">${svg.chev}Списки</button><div></div></div>
+<div style="padding:4px 20px 0"><div style="display:flex;align-items:center;gap:12px"><span style="width:46px;height:46px;border-radius:14px;background:${LISTS[l]};display:flex;align-items:center;justify-content:center">${svg.ico(l,'#fff')}</span>
+<div><div class="disp" style="font-size:34px;line-height:1">${l}</div><div style="color:var(--muted);font-weight:500;font-size:14px;margin-top:4px">${act.length} активные · ${dn.length} готово</div></div></div>
+<div class="sect">Активные</div>${act.length?act.map(taskRow).join(''):'<div class="empty">Нет активных задач</div>'}
+${dn.length?`<div class="sect">Готово</div>${dn.map(taskRow).join('')}`:''}</div></div>
+<button class="fab" data-act="new" style="bottom:46px">${svg.plus}</button>${toast?toastHtml().replace('bottom:186px',''):''}<div class="homebar"></div>`}
+
+function render(){const app=document.getElementById('app');
+ const html={welcome:vWelcome,notif:vNotif,today:vToday,new:vNew,lists:vLists,list:vList}[screen]();
+ const sc=app.querySelector('.scroll'),top=sc?sc.scrollTop:0,same=app.dataset.s===screen;
+ app.innerHTML=html;app.dataset.s=screen;
+ if(same){const s2=app.querySelector('.scroll');if(s2)s2.scrollTop=top}
+ if(screen==='new'){const i=document.getElementById('title');i.oninput=()=>{draft.title=i.value;document.getElementById('saveBtn').disabled=!canSave()};
+  const tc=document.getElementById('tcustom');if(tc)tc.onchange=()=>{if(tc.value){draft.time=tc.value;render()}};
+  if(!same)setTimeout(()=>i.focus(),50)}
+}
+document.getElementById('app').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.disabled)return;const a=el.dataset.act;
+ if(a==='go'){screen=el.dataset.to;toast=null}
+ else if(a==='toggle'){const t=tasks.find(x=>x.id==el.dataset.id);t.done=!t.done;lastNew=null;save();
+  if(t.done){const left=tasks.filter(x=>!x.done&&!isSoon(x)).length;showToast({lime:true,title:'Галочка поставлена!',text:left===0?'Все дела на сегодня сделаны':left===1?'На сегодня осталась одна задача':'Осталось задач на сегодня: '+left,act:'undo',actLabel:'Снять галочку',id:t.id})}else toast=null}
+ else if(a==='undo'){const t=tasks.find(x=>x.id==el.dataset.id);t.done=false;save();toast=null}
+ else if(a==='new'){prev=screen;draft=newDraft();toast=null;screen='new'}
+ else if(a==='cancel'){screen=prev==='list'?'list':prev==='lists'?'lists':'today'}
+ else if(a==='list'){draft.list=el.dataset.l}
+ else if(a==='when'){const w=el.dataset.w;draft.when=w;draft.date=w==='today'?TODAY:w==='tomorrow'?addDays(TODAY,1):w==='pick'?(draft.date&&draft.date>addDays(TODAY,1)?draft.date:null):null;
+  if(w==='today'){const h=new Date().getHours();if(atTime(TODAY,draft.time)<new Date())draft.time=pad(Math.min(23,h+1))+':00'}}
+ else if(a==='day'){draft.date=new Date(+el.dataset.d)}
+ else if(a==='mon'){const m=draft.month;draft.month=new Date(m.getFullYear(),m.getMonth()+(+el.dataset.s),1);if(draft.month<new Date(TODAY.getFullYear(),TODAY.getMonth(),1))draft.month=new Date(TODAY.getFullYear(),TODAY.getMonth(),1)}
+ else if(a==='time'){draft.time=el.dataset.t}
+ else if(a==='remind'){draft.remind=!draft.remind}
+ else if(a==='rw'){draft.remindWhen=el.dataset.r}
+ else if(a==='save'){if(!canSave())return;const due=draft.when==='none'?null:atTime(draft.date,draft.time).toISOString();
+  const t={id:Date.now(),title:draft.title.trim(),list:draft.list,due,remind:due&&draft.remind?draft.remindWhen:null,done:false};tasks.push(t);save();lastNew=t.id;
+  const where=isSoon(t)?'«Скоро»':'«Нужно сделать»';const rw={'0':'в момент срока','1h':'за 1 час','1d':'за день'}[t.remind];
+  showToast({title:'Добавлено в раздел '+where,text:due?fmtDue(due).replace(/^(\d)/,'Сегодня, $1')+(t.remind?' · напомним '+rw:''):'Без срока',act:'remove',actLabel:'Отменить',id:t.id});
+  screen=prev==='list'?'list':'today';if(screen==='list')openList=t.list}
+ else if(a==='remove'){tasks=tasks.filter(x=>x.id!=el.dataset.id);save();toast=null}
+ else if(a==='openlist'){openList=el.dataset.l;screen='list'}
+ render()});
+document.getElementById('reset').onclick=()=>{tasks=seed();save();screen='welcome';toast=null;lastNew=null;render()};
+function fit(){const ph=document.getElementById('phone');if(innerWidth<=500){ph.style.transform='';return}const s=Math.min(1,(innerHeight-40)/874,(innerWidth-40)/415);ph.style.transform=`scale(${s})`}
+addEventListener('resize',fit);fit();render();
+setInterval(()=>{const s=document.querySelector('.sb span');if(s){const n=new Date();s.textContent=pad(n.getHours())+':'+pad(n.getMinutes())}},30000);
+</script>
+</body>
+</html>
